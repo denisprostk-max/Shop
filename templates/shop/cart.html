@@ -1,0 +1,39 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Aura Store · Корзина{% endblock %}
+
+{% block content %}
+  <section class="section">
+    <h1>Корзина</h1>
+    {% if items %}
+      <div class="grid cards">
+        {% for item in items %}
+          <div class="card">
+            <div class="card-title">{{ item.product.name }}</div>
+            <div class="card-body">
+              <div class="muted">{{ item.product.brand }}</div>
+              <div>Цена: {{ item.product.price }} ₸</div>
+              <div>Сумма: {{ item.line_total }} ₸</div>
+              <form class="inline" action="{% url 'cart_update' item.product.code %}" method="post">
+                {% csrf_token %}
+                <input type="number" name="quantity" min="0" max="99" value="{{ item.quantity }}" class="qty-input" />
+                <button class="btn ghost small" type="submit">Обновить</button>
+              </form>
+              <form class="inline" action="{% url 'cart_remove' item.product.code %}" method="post">
+                {% csrf_token %}
+                <button class="btn ghost small" type="submit">Удалить</button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="total-card">
+        <div class="total-label">Итого</div>
+        <div class="total-value">{{ total }} ₸</div>
+      </div>
+    {% else %}
+      <p>Корзина пуста.</p>
+      <a class="btn primary" href="{% url 'product_list' %}">Перейти к товарам</a>
+    {% endif %}
+  </section>
+{% endblock %}

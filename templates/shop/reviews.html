@@ -1,0 +1,23 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Aura Store · Отзывы{% endblock %}
+
+{% block content %}
+  <section class="section">
+    <h1>Отзывы</h1>
+    <div class="grid cards">
+      {% for review in reviews %}
+        <div class="card">
+          <div class="card-title">{{ review.product.name }}</div>
+          <div class="card-body">
+            <div class="rating">Рейтинг: {{ review.rating }}/5</div>
+            <p>{{ review.text }}</p>
+            <div class="muted">{{ review.customer.full_name }} · {{ review.date|date:"d.m.Y" }}</div>
+          </div>
+        </div>
+      {% empty %}
+        <p>Отзывов пока нет.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

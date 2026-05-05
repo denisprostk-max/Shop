@@ -1,0 +1,57 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Aura Store · {{ product.name }}{% endblock %}
+
+{% block content %}
+  <section class="section split">
+    <div>
+      <h1>{{ product.name }}</h1>
+      <div class="product-meta">{{ product.category.name }} · {{ product.brand }}</div>
+      <p class="product-desc">{{ product.description }}</p>
+      <div class="product-price large">{{ product.price }} ₸</div>
+      <div class="product-stock">Остаток: {{ product.stock }}</div>
+      <div class="hero-actions">
+        <a class="btn primary" href="{% url 'product_list' %}">К каталогу</a>
+        <a class="btn ghost" href="{% url 'review_list' %}">Смотреть отзывы</a>
+      </div>
+      <form class="inline" action="{% url 'cart_add' product.code %}" method="post">
+        {% csrf_token %}
+        <input type="number" name="quantity" min="1" max="99" value="1" class="qty-input" />
+        <button class="btn primary" type="submit">Добавить в корзину</button>
+      </form>
+      {% if user.is_staff %}
+        <div class="admin-actions">
+          <a class="btn ghost" href="{% url 'manage_product_edit' product.code %}">Редактировать</a>
+          <a class="btn ghost" href="{% url 'manage_product_delete' product.code %}">Удалить</a>
+        </div>
+      {% endif %}
+    </div>
+    <div class="detail-card">
+      <div class="detail-title">Характеристики</div>
+      <ul class="list">
+        <li>Код товара: {{ product.code }}</li>
+        <li>Категория: {{ product.category.name }}</li>
+        <li>Бренд: {{ product.brand }}</li>
+        <li>Цена: {{ product.price }} ₸</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Отзывы</h2>
+    <div class="grid cards">
+      {% for review in reviews %}
+        <div class="card">
+          <div class="card-title">{{ review.customer.full_name }}</div>
+          <div class="card-body">
+            <div class="rating">Рейтинг: {{ review.rating }}/5</div>
+            <p>{{ review.text }}</p>
+            <div class="muted">{{ review.date|date:"d.m.Y H:i" }}</div>
+          </div>
+        </div>
+      {% empty %}
+        <p>Отзывов пока нет.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

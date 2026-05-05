@@ -1,0 +1,31 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Aura Store · Управление товарами{% endblock %}
+
+{% block content %}
+  <section class="section">
+    <div class="section-header">
+      <h1>Управление товарами</h1>
+      <a class="btn primary" href="{% url 'manage_product_add' %}">Добавить товар</a>
+    </div>
+    <div class="grid cards">
+      {% for product in products %}
+        <div class="card">
+          <div class="card-title">{{ product.name }}</div>
+          <div class="card-body">
+            <div class="muted">{{ product.category.name }} · {{ product.brand }}</div>
+            <div>Код: {{ product.code }}</div>
+            <div>Цена: {{ product.price }} ₸</div>
+            <div>Остаток: {{ product.stock }}</div>
+          </div>
+          <div class="admin-actions">
+            <a class="btn ghost small" href="{% url 'manage_product_edit' product.code %}">Редактировать</a>
+            <a class="btn ghost small" href="{% url 'manage_product_delete' product.code %}">Удалить</a>
+          </div>
+        </div>
+      {% empty %}
+        <p>Товаров пока нет.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

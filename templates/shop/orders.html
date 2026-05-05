@@ -1,0 +1,39 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Aura Store · Заказы{% endblock %}
+
+{% block content %}
+  <section class="section">
+    <h1>Заказы</h1>
+    <div class="grid cards">
+      {% for order in orders %}
+        <div class="card">
+          <div class="card-title">Заказ №{{ order.number }}</div>
+          <div class="card-body">
+            <div class="muted">Дата: {{ order.date|date:"d.m.Y H:i" }}</div>
+            <div>Покупатель: {{ order.customer.full_name }}</div>
+            <div>Статус: {{ order.get_status_display }}</div>
+            <div>Сумма: {{ order.total_amount }} ₸</div>
+            <div>Оплата: {{ order.get_payment_method_display }}</div>
+            <div>Доставка: {{ order.get_delivery_method_display }}</div>
+            <div class="divider"></div>
+            <strong>Позиции</strong>
+            <ul class="list">
+              {% for item in order.items.all %}
+                <li>{{ item.product.name }} · {{ item.quantity }} шт · {{ item.total }} ₸</li>
+              {% endfor %}
+            </ul>
+            <strong>Платежи</strong>
+            <ul class="list">
+              {% for payment in order.payments.all %}
+                <li>№{{ payment.number }} · {{ payment.amount }} ₸ · {{ payment.get_status_display }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      {% empty %}
+        <p>Заказов пока нет.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

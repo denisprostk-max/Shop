@@ -1,0 +1,47 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Aura Store · {% if mode == "add" %}Добавить товар{% else %}Редактировать{% endif %}{% endblock %}
+
+{% block content %}
+  <section class="section">
+    <h1>{% if mode == "add" %}Добавить товар{% else %}Редактировать товар{% endif %}</h1>
+    <form class="form-card" method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="form-grid">
+        <label>
+          Код
+          {{ form.code }}
+        </label>
+        <label>
+          Название
+          {{ form.name }}
+        </label>
+        <label>
+          Категория
+          {{ form.category }}
+        </label>
+        <label>
+          Бренд
+          {{ form.brand }}
+        </label>
+        <label>
+          Цена (₸)
+          {{ form.price }}
+        </label>
+        <label>
+          Остаток
+          {{ form.stock }}
+        </label>
+        <label class="full">
+          Описание
+          {{ form.description }}
+        </label>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" type="submit">Сохранить</button>
+        <a class="btn ghost" href="{% url 'manage_product_list' %}">Отмена</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

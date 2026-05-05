@@ -1,0 +1,30 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Aura Store · Категории{% endblock %}
+
+{% block content %}
+  <section class="section">
+    <h1>Категории</h1>
+    <div class="grid cards">
+      {% for category in categories %}
+        <div class="card">
+          <div class="card-title">{{ category.name }}</div>
+          <div class="card-body">
+            {% if category.children.all %}
+              <ul class="list">
+                {% for child in category.children.all %}
+                  <li>{{ child.name }}</li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p>Подкатегорий пока нет.</p>
+            {% endif %}
+          </div>
+          <a class="card-link" href="{% url 'product_list' %}?category={{ category.code }}">
+            Открыть товары →
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
